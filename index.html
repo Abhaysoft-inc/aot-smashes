@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attack on Titan</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background:
+                radial-gradient(ellipse at top, #1a0a0a 0%, #000000 50%),
+                linear-gradient(135deg, #0a0a0a 0%, #1a1010 25%, #0d0d0d 50%, #1a0808 75%, #000000 100%);
+            background-size: 100% 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 69, 19, 0.03) 2px, rgba(139, 69, 19, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 69, 19, 0.03) 2px, rgba(139, 69, 19, 0.03) 4px);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        #container {
+            position: relative;
+        }
+
+        #animation {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        #animation.loaded {
+            opacity: 1;
+        }
+
+        #animation.hide {
+            opacity: 0;
+        }
+
+        #loader {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #d4a574;
+            font-size: 1.5rem;
+            font-weight: 900;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            z-index: 999;
+        }
+
+        #loader.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #popup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #d4a574;
+            font-size: 5rem;
+            font-weight: 900;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+            text-transform: uppercase;
+            text-shadow:
+                3px 3px 0px #8b4513,
+                6px 6px 0px #5c2e0a,
+                0 0 20px rgba(212, 165, 116, 0.8),
+                0 0 40px rgba(139, 69, 19, 0.6);
+            -webkit-text-stroke: 2px #3a1f0a;
+        }
+
+        #popup.show {
+            opacity: 1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 1s ease;
+            box-sizing: border-box;
+        }
+
+        nav.show {
+            opacity: 1;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #d4a574;
+            letter-spacing: 2px;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #d4a574;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(212, 165, 116, 0.8);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+                letter-spacing: 0.5px;
+            }
+
+            #popup {
+                font-size: 3rem;
+                letter-spacing: 4px;
+                -webkit-text-stroke: 1.5px #3a1f0a;
+                text-shadow:
+                    2px 2px 0px #8b4513,
+                    4px 4px 0px #5c2e0a,
+                    0 0 15px rgba(212, 165, 116, 0.8),
+                    0 0 30px rgba(139, 69, 19, 0.6);
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 10px 15px;
+            }
+
+            .nav-logo {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 0.65rem;
+                letter-spacing: 0.3px;
+            }
+
+            #popup {
+                font-size: 2rem;
+                letter-spacing: 3px;
+                -webkit-text-stroke: 1px #3a1f0a;
+                text-shadow:
+                    1px 1px 0px #8b4513,
+                    3px 3px 0px #5c2e0a,
+                    0 0 10px rgba(212, 165, 116, 0.8),
+                    0 0 20px rgba(139, 69, 19, 0.6);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="nav-logo">AOT</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Episodes</a></li>
+            <li><a href="#">Characters</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+
+    <div id="container">
+        <div id="loader">LOADING...</div>
+        <img id="animation" src="titan.webp" alt="Attack on Titan Animation">
+        <div id="popup">EFFULGENCE</div>
+    </div>
+
+    <script>
+        // 🔧 CHANGE THIS to your WebP animation duration (ms)
+        const animationDuration = 4300; // example: 3.5 seconds
+
+        const animationImg = document.getElementById("animation");
+        const loader = document.getElementById("loader");
+        let animationStartTime;
+
+        // Wait for image to fully load
+        animationImg.addEventListener('load', function () {
+            // Hide loader and show animation
+            loader.classList.add('hide');
+            animationImg.classList.add('loaded');
+
+            // Record start time
+            animationStartTime = Date.now();
+
+            // Set timeout for animation end
+            setTimeout(() => {
+                animationImg.classList.add("hide");
+                document.getElementById("popup").classList.add("show");
+                document.getElementById("navbar").classList.add("show");
+            }, animationDuration);
+        });
+
+        // If image is already cached and loaded
+        if (animationImg.complete) {
+            animationImg.dispatchEvent(new Event('load'));
+        }
+    </script>
+
+</body>
+
+</html>
